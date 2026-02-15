@@ -133,7 +133,7 @@ namespace PrecisionPressureController.UI.Main
                     _lastCurrent = null;
                 }
 
-                _serial.Send($"AS {targetValue:F1}");
+                _serial.Send($"AS {targetValue:F2}");
 
                 _setPoint = targetValue;
                 UI_SetSetPoint(_setPoint, _unit);

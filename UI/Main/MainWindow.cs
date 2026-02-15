@@ -103,7 +103,6 @@ namespace PrecisionPressureController.UI.Main
             menuFileSaveSessionAs.Click += MenuFileSaveSessionAs_Click;
             menuFileExportTable.Click += MenuFileExportTable_Click;
             menuFileExportGraphImage.Click += MenuFileExportGraphImage_Click;
-            menuFileExportSessionReport.Click += MenuFileExportSessionReport_Click;
             menuFileRecentSessionsItem1.Click += MenuFileRecentSession_Click;
             menuFileRecentSessionsItem2.Click += MenuFileRecentSession_Click;
             menuFileRecentSessionsItem3.Click += MenuFileRecentSession_Click;
@@ -122,6 +121,7 @@ namespace PrecisionPressureController.UI.Main
             btnGoToTarget.Click += btnGoTarget_Click_Presenter;
             btnPause.Click += btnPause_Click_Presenter;
             btnPurge.Click += btnPurge_Click_Presenter;
+            btnTare.Click += BtnTare_Click;
             btnIncrease.Click += btnIncrease_Click_Presenter;
             btnDecrease.Click += btnDecrease_Click_Presenter;
             btnIncrementMinus.Click += btnIncrementMinus_Click_Presenter;

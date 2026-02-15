@@ -22,7 +22,9 @@ namespace PrecisionPressureController.UI.Main
         {
             // Используем свойство из IMainView, если доступно, иначе используем локальное поле
             double currentValue = ((IMainView)this).Current;
-            lblCurrentValue.Text = currentValue.ToString("F1", CultureInfo.InvariantCulture);
+
+            // Показываем значение БЕЗ принудительного форматирования, как устройство отправляет
+            lblCurrentValue.Text = currentValue.ToString("0.0###", CultureInfo.InvariantCulture);
         }
 
         // ====================================================================
@@ -86,7 +88,8 @@ namespace PrecisionPressureController.UI.Main
         /// </summary>
         public void UI_SetSetPoint(double sp, string? units = null)
         {
-            lblTargetValue.Text = sp.ToString("F1", CultureInfo.InvariantCulture);
+            // Показываем значение БЕЗ принудительного форматирования, как устройство отправляет
+            lblTargetValue.Text = sp.ToString("0.0###", CultureInfo.InvariantCulture);
         }
 
         // ====================================================================
@@ -153,7 +156,7 @@ namespace PrecisionPressureController.UI.Main
             {
                 // Если стабильное состояние - показываем разницу
                 double diff = Math.Abs(now - _setPoint);
-                lblTargetStatus.Text = $"→ {diff:F1} {_unit}";
+                lblTargetStatus.Text = $"→ {diff:F2} {_unit}";
                 lblTargetStatus.ForeColor = isDarkTheme ? darkTextMuted : lightTextMuted;
             }
             else if (etaResult.EtaSeconds.HasValue)

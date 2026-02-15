@@ -8,7 +8,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>PrecisionPressureController</RootNamespace>
     <AssemblyName>PrecisionPressureController</AssemblyName>
-    
+
+    <!-- DPI Awareness для корректного отображения на 4K мониторах -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
     <!-- Включить встроенные Roslyn Analyzers для анализа кода -->
     <AnalysisLevel>latest-all</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
@@ -21,14 +24,17 @@
     <Compile Remove="UI\Controls\**" />
     <Compile Remove="UI\Dialogs\**" />
     <Compile Remove="UI\Panels\**" />
+    <Compile Remove="Tests\**" />
     <EmbeddedResource Remove="Services\Options\**" />
     <EmbeddedResource Remove="UI\Controls\**" />
     <EmbeddedResource Remove="UI\Dialogs\**" />
     <EmbeddedResource Remove="UI\Panels\**" />
+    <EmbeddedResource Remove="Tests\**" />
     <None Remove="Services\Options\**" />
     <None Remove="UI\Controls\**" />
     <None Remove="UI\Dialogs\**" />
     <None Remove="UI\Panels\**" />
+    <None Remove="Tests\**" />
   </ItemGroup>
 
   <ItemGroup>

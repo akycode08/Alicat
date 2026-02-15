@@ -14,8 +14,8 @@ public static class DeviceCommands
     // ====================================================================
     // УСТАВКИ ДАВЛЕНИЯ
     // ====================================================================
-    public static string SetPressure(double valueInvariant) => $"AP {valueInvariant}";
-    public static string SetSetPoint(double valueInvariant) => $"AS {valueInvariant}";
+    public static string SetPressure(double valueInvariant) => $"AP {valueInvariant:F2}";
+    public static string SetSetPoint(double valueInvariant) => $"AS {valueInvariant:F2}";
     
     // ====================================================================
     // РАМП (СКОРОСТЬ НАРАСТАНИЯ УСТАВКИ)
@@ -51,5 +51,14 @@ public static class DeviceCommands
     // ИНФОРМАЦИЯ ОБ УСТРОЙСТВЕ
     // ====================================================================
     public const string GetDeviceInfo = "AVE";    // получить информацию об устройстве (модель, версия, дата)
+
+    // ====================================================================
+    // РАЗРЕШЕНИЕ ДИСПЛЕЯ (DISPLAY RESOLUTION)
+    // ====================================================================
+    /// <summary>
+    /// Устанавливает разрешение дисплея и RS-232 вывода
+    /// resolution: 0=1 decimal (50.0), 1=2 decimals (50.00), 2=3 decimals (50.000), 3=4 decimals (50.0000)
+    /// </summary>
+    public static string SetDisplayResolution(int resolution) => $"$$R{resolution}";
 }
 

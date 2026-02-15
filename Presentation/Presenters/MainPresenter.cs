@@ -51,7 +51,11 @@ namespace PrecisionPressureController.Presentation.Presenters
         
         // Connection timeout detection - сторожевой таймер
         private System.Threading.Timer? _watchdogTimer;
-        private const int ConnectionTimeoutMs = 30000; // Таймаут 30 секунд без ответа (увеличено для длительных тестов)
+        private const int ConnectionTimeoutMs = 60000; // Таймаут 60 секунд без ответа (увеличено для стабильности)
+
+        // Heartbeat timer - активный опрос устройства для поддержания связи
+        private System.Windows.Forms.Timer? _heartbeatTimer;
+        private const int HeartbeatIntervalMs = 15000; // Heartbeat каждые 15 секунд
 
         // Settings
         private double _maxPressure = 200.0;
@@ -89,7 +93,8 @@ namespace PrecisionPressureController.Presentation.Presenters
                 if (serial != null && !_isWaitingForResponse)
                 {
                     _isWaitingForResponse = true;
-                    serial.Send(DeviceCommands.ReadAls);
+                    // Используем ReadSingleFrame ("A") вместо ReadAls ("ALS") для более точных значений
+                    serial.Send(DeviceCommands.ReadSingleFrame);
                 }
             };
 
@@ -284,6 +289,7 @@ namespace PrecisionPressureController.Presentation.Presenters
                 {
                     _pollTimer.Start();
                     StartWatchdogTimer();
+                    StartHeartbeatTimer();
                     _view.UI_UpdateConnectionStatus(true, port.PortName);
                     
                     if (_graphView != null && !_graphView.IsDisposed)
@@ -323,6 +329,7 @@ namespace PrecisionPressureController.Presentation.Presenters
                 }
 
                 StartWatchdogTimer();
+                StartHeartbeatTimer();
 
                 _view.UI_UpdateConnectionStatus(true, port.PortName);
                 _view.UI_AppendStatusInfo($"Quick connected to {port.PortName}");
@@ -441,6 +448,7 @@ namespace PrecisionPressureController.Presentation.Presenters
             {
                 _pollTimer.Start();
                 StartWatchdogTimer();
+                StartHeartbeatTimer();
                 _view.UI_UpdateConnectionStatus(true, opened.PortName);
                 
                 // Update ChartWindow connection info if open
@@ -487,6 +495,7 @@ namespace PrecisionPressureController.Presentation.Presenters
 
                 // Запускаем сторожевой таймер
                 StartWatchdogTimer();
+                StartHeartbeatTimer();
 
                 // Сохраняем настройки коммуникации после успешного подключения
                 SaveCommunicationSettings(dlg, opened);
@@ -909,6 +918,41 @@ namespace PrecisionPressureController.Presentation.Presenters
             return Task.CompletedTask;
         }
 
+        public Task Tare()
+        {
+            if (_serial is null)
+            {
+                MessageBox.Show("No connection to device.", "Tare",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return Task.CompletedTask;
+            }
+
+            var ask = MessageBox.Show("Set current pressure reading as zero offset?",
+                                      "Confirm TARE",
+                                      MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (ask != DialogResult.Yes) return Task.CompletedTask;
+
+            try
+            {
+                _serial.Send(DeviceCommands.SetPressure(0.0));
+
+                _view.UI_AppendStatusInfo("TARE applied - current pressure set as zero offset");
+
+                _serial.Send(DeviceCommands.ReadAls);
+
+                // Записываем событие TARE
+                int pointIndex = GetCurrentPointIndex();
+                _dataPresenter.RecordEvent(_current, _setPoint, _unit, "TARE_APPLIED", _rampSpeed, (int)_pollTimer.Interval, pointIndex);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"TARE error: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            return Task.CompletedTask;
+        }
+
         public void Increase()
         {
             var next = _setPoint + _currentIncrement;
@@ -1251,6 +1295,13 @@ namespace PrecisionPressureController.Presentation.Presenters
                             string command = DeviceCommands.SetPressureUnits(unitCode.Value);
                             Debug.WriteLine($"Sending command: {command}");
                             _serial.Send(command);
+
+                            // Обновляем _unit вручную, так как команда "A" не возвращает единицы измерения
+                            _unit = newUnit;
+
+                            // Обновляем UI с новыми единицами измерения
+                            _view.UI_SetPressureUnits(newUnit);
+
                             _view.UI_AppendStatusInfo($"Unit changed from {oldUnit} -> {newUnit}");
                         }
                         else
@@ -1575,9 +1626,12 @@ namespace PrecisionPressureController.Presentation.Presenters
                     _pollTimer.Stop();
                     System.Diagnostics.Debug.WriteLine($"[DisconnectDevice] Poll timer stopped.");
                 }
-                
+
                 // Останавливаем watchdog таймер
                 StopWatchdogTimer();
+
+                // Останавливаем heartbeat таймер
+                StopHeartbeatTimer();
                 
                 // Сбрасываем флаг ожидания ответа
                 _isWaitingForResponse = false;
@@ -2010,7 +2064,7 @@ namespace PrecisionPressureController.Presentation.Presenters
         private void StartWatchdogTimer()
         {
             StopWatchdogTimer(); // Останавливаем предыдущий, если был
-            
+
             _watchdogTimer = new System.Threading.Timer(
                 WatchdogTimerCallback,
                 null,
@@ -2045,6 +2099,45 @@ namespace PrecisionPressureController.Presentation.Presenters
         }
 
         /// <summary>
+        /// Запускает heartbeat таймер для активного опроса устройства.
+        /// Периодически отправляет ALS команду для поддержания связи.
+        /// </summary>
+        private void StartHeartbeatTimer()
+        {
+            StopHeartbeatTimer(); // Останавливаем предыдущий, если был
+
+            _heartbeatTimer = new System.Windows.Forms.Timer
+            {
+                Interval = HeartbeatIntervalMs
+            };
+            _heartbeatTimer.Tick += (s, e) =>
+            {
+                if (_serial != null && _serial.IsConnected)
+                {
+                    // Отправляем ALS команду как heartbeat
+                    _serial.Send(DeviceCommands.ReadAls);
+                    System.Diagnostics.Debug.WriteLine($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] Heartbeat: ALS sent");
+                }
+            };
+            _heartbeatTimer.Start();
+            System.Diagnostics.Debug.WriteLine($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] Heartbeat timer started (interval: {HeartbeatIntervalMs}ms)");
+        }
+
+        /// <summary>
+        /// Останавливает heartbeat таймер.
+        /// </summary>
+        private void StopHeartbeatTimer()
+        {
+            if (_heartbeatTimer != null)
+            {
+                _heartbeatTimer.Stop();
+                _heartbeatTimer.Dispose();
+                _heartbeatTimer = null;
+                System.Diagnostics.Debug.WriteLine($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] Heartbeat timer stopped");
+            }
+        }
+
+        /// <summary>
         /// Обработчик срабатывания сторожевого таймера.
         /// Вызывается, если устройство не отвечает в течение таймаута.
         /// </summary>
@@ -2070,7 +2163,8 @@ namespace PrecisionPressureController.Presentation.Presenters
                 // Останавливаем таймеры
                 _pollTimer.Stop();
                 StopWatchdogTimer();
-                
+                StopHeartbeatTimer();
+
                 // Закрываем соединение
                 try
                 {

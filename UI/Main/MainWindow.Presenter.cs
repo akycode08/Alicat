@@ -147,6 +147,12 @@ namespace PrecisionPressureController.UI.Main
                 await _presenter.Purge();
         }
 
+        private async void BtnTare_Click(object? sender, EventArgs e)
+        {
+            if (_presenter != null)
+                await _presenter.Tare();
+        }
+
         private void btnIncrease_Click_Presenter(object? sender, EventArgs e)
         {
             _presenter?.Increase();

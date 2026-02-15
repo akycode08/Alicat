@@ -23,23 +23,8 @@
     "WriteTimeout": 700
   },
   "AutoConnect": {
-    "AutoConnectOnStartup": true
+    "AutoConnectOnStartup": false
   },
   "RecentSessions": [],
-  "LastSaved": "2026-01-25T15:40:44.9767873-06:00",
-  "ChartWindow": {
-    "Display": {
-      "ShowGrid": true,
-      "ShowTarget": true,
-      "ShowMax": true,
-      "ShowMin": true
-    }
-  },
-  "SequenceTargets": [
-    {
-      "PSI": 15,
-      "HoldMinutes": 1,
-      "Status": "Completed"
-    }
-  ]
+  "LastSaved": "2026-02-15T16:14:03.9117681-06:00"
 }

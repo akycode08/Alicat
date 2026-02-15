@@ -54,22 +54,6 @@ namespace PrecisionPressureController.Services.Data
         public decimal MaxPressureReached { get; set; }
         public decimal AverageRate { get; set; }
         public int TotalDataPoints { get; set; }
-        
-        // Data Points
-        public List<ReportDataPoint> DataPoints { get; set; } = new List<ReportDataPoint>();
-    }
-
-    /// <summary>
-    /// Data point for time-series data in the PDF report
-    /// (Separate from SessionDataStore.DataPoint to avoid conflicts)
-    /// </summary>
-    public class ReportDataPoint
-    {
-        public decimal Time { get; set; }
-        public decimal Pressure { get; set; }
-        public decimal Target { get; set; }
-        public decimal Rate { get; set; }
-        public string Status { get; set; } = string.Empty;
     }
 }
 

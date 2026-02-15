@@ -132,8 +132,6 @@ namespace PrecisionPressureController.UI.Main
             lblToolbarWindows.ForeColor = lightTextMuted;
 
             layoutContent.BackColor = lightBgWindow;
-            panelLeft.BackColor = lightBgWindow;
-            panelRight.BackColor = lightBgWindow;
 
             cardCurrent.BackColor = lightBgSection;
             lblCurrentTitle.ForeColor = lightTextMuted;
@@ -208,6 +206,8 @@ namespace PrecisionPressureController.UI.Main
             btnPause.ForeColor = lightTextPrimary;
             btnPurge.BackColor = lightBgWindow;
             btnPurge.ForeColor = lightTextPrimary;
+            btnTare.BackColor = lightBgWindow;
+            btnTare.ForeColor = lightTextPrimary;
             btnGraph.BackColor = lightBgWindow;
             btnGraph.ForeColor = lightTextPrimary;
             btnTable.BackColor = lightBgWindow;
@@ -240,8 +240,6 @@ namespace PrecisionPressureController.UI.Main
             lblToolbarWindows.ForeColor = darkTextMuted;
 
             layoutContent.BackColor = darkBgWindow;
-            panelLeft.BackColor = darkBgWindow;
-            panelRight.BackColor = darkBgWindow;
 
             cardCurrent.BackColor = darkBgSection;
             lblCurrentTitle.ForeColor = darkTextMuted;
@@ -316,6 +314,8 @@ namespace PrecisionPressureController.UI.Main
             btnPause.ForeColor = darkTextPrimary;
             btnPurge.BackColor = darkBgWindow;
             btnPurge.ForeColor = darkTextPrimary;
+            btnTare.BackColor = darkBgWindow;
+            btnTare.ForeColor = darkTextPrimary;
             btnGraph.BackColor = darkBgWindow;
             btnGraph.ForeColor = darkTextPrimary;
             btnTable.BackColor = darkBgWindow;
