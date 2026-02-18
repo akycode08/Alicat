@@ -211,6 +211,7 @@ namespace PrecisionPressureController.UI.Features.Graph.Views
                 Name = "colNumber",
                 HeaderText = "#",
                 Width = 30,
+                MinimumWidth = 30,
                 ReadOnly = true,
                 Resizable = DataGridViewTriState.False
             };
@@ -220,9 +221,11 @@ namespace PrecisionPressureController.UI.Features.Graph.Views
             {
                 Name = "colPSI",
                 HeaderText = "PSI",
-                Width = 40,
+                Width = 60,
+                MinimumWidth = 50,
                 ReadOnly = true,
-                Resizable = DataGridViewTriState.False
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+                FillWeight = 40
             };
 
             // Колонка Hold
@@ -230,9 +233,11 @@ namespace PrecisionPressureController.UI.Features.Graph.Views
             {
                 Name = "colHold",
                 HeaderText = "Hold",
-                Width = 40,
+                Width = 50,
+                MinimumWidth = 40,
                 ReadOnly = true,
-                Resizable = DataGridViewTriState.False
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+                FillWeight = 30
             };
 
             // Колонка Status
@@ -240,9 +245,11 @@ namespace PrecisionPressureController.UI.Features.Graph.Views
             {
                 Name = "colStatus",
                 HeaderText = "Status",
-                Width = 40,
+                Width = 50,
+                MinimumWidth = 40,
                 ReadOnly = true,
-                Resizable = DataGridViewTriState.False
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+                FillWeight = 30
             };
 
             // Колонка DELETE удалена - доступна только в модальном окне Sequence Editor

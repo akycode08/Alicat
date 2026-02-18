@@ -51,7 +51,7 @@ namespace PrecisionPressureController.UI.Main
             lblTargetInputUnit.Text = displayUnits;
 
             // Increment control
-            lblIncrementUnit.Text = displayUnits;
+            lblIncrementLabel.Text = $"Increment ({displayUnits})";
 
             // Update buttons with new units
             UpdateIncrementButtons();
@@ -141,7 +141,7 @@ namespace PrecisionPressureController.UI.Main
 
             // Update target status with ETA using unified function
             var etaResult = ETACalculator.CalculateETA(now, _setPoint, rate, isExhaust);
-            
+
             if (isExhaust)
             {
                 lblTargetStatus.Text = etaResult.DisplayText;
@@ -214,7 +214,7 @@ namespace PrecisionPressureController.UI.Main
         /// </summary>
         public void UI_UpdateBaudRate(int baudRate)
         {
-            lblBaudRate.Text = $"Baud: {baudRate}";
+            lblBaudRate.Text = $"{baudRate} baud";
         }
 
         /// <summary>

@@ -54,7 +54,7 @@ namespace PrecisionPressureController.UI.Connect
             grp.Font = new Font("Segoe UI", 9F);
             grp.Location = new Point(12, 12);
             grp.Name = "grp";
-            grp.Size = new Size(300, 230);
+            grp.Size = new Size(300, 250);
             grp.TabIndex = 0;
             grp.TabStop = false;
             grp.Text = "Serial Port Settings";
@@ -250,7 +250,7 @@ namespace PrecisionPressureController.UI.Connect
             // 
             // btnDefaults
             // 
-            btnDefaults.Location = new Point(12, 252);
+            btnDefaults.Location = new Point(12, 272);
             btnDefaults.Name = "btnDefaults";
             btnDefaults.Size = new Size(300, 30);
             btnDefaults.TabIndex = 1;
@@ -260,7 +260,7 @@ namespace PrecisionPressureController.UI.Connect
             // 
             // btnConnect
             // 
-            btnConnect.Location = new Point(12, 288);
+            btnConnect.Location = new Point(12, 308);
             btnConnect.Name = "btnConnect";
             btnConnect.Size = new Size(300, 30);
             btnConnect.TabIndex = 2;
@@ -270,7 +270,7 @@ namespace PrecisionPressureController.UI.Connect
             // 
             // btnDisconnect
             // 
-            btnDisconnect.Location = new Point(12, 324);
+            btnDisconnect.Location = new Point(12, 344);
             btnDisconnect.Name = "btnDisconnect";
             btnDisconnect.Size = new Size(300, 30);
             btnDisconnect.TabIndex = 3;
@@ -280,9 +280,9 @@ namespace PrecisionPressureController.UI.Connect
             // 
             // ConnectionDialog
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(324, 366);
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            ClientSize = new Size(324, 386);
             Controls.Add(btnDisconnect);
             Controls.Add(btnConnect);
             Controls.Add(btnDefaults);

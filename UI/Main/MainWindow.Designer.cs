@@ -69,7 +69,9 @@ namespace PrecisionPressureController.UI.Main
         private FlowLayoutPanel statusConnPanel;
         private Label lblStatusDot;
         private Label lblConnectionStatus;
+        private FlowLayoutPanel statusCenterPanel;
         private Label lblBaudRate;
+        private Label lblStatusSeparator;
         private Label lblLastUpdate;
         private PictureBox picLogo;
 
@@ -96,11 +98,17 @@ namespace PrecisionPressureController.UI.Main
         private GroupBox cardCurrent;
         private Label lblCurrentValue;
         private Label lblCurrentUnit;
+        private Panel panelCurrentRate;
+        private FlowLayoutPanel flowCurrentRate;
+        private Label lblCurrentRateLabel;
         private Label lblCurrentRate;
 
         private GroupBox cardTarget;
         private Label lblTargetValue;
         private Label lblTargetUnit;
+        private Panel panelTargetStatus;
+        private FlowLayoutPanel flowTargetStatus;
+        private Label lblTargetStatusLabel;
         private Label lblTargetStatus;
 
         // Set Target section
@@ -113,14 +121,13 @@ namespace PrecisionPressureController.UI.Main
         // Pressure Control section
         private GroupBox sectionPressureControl;
         private TableLayoutPanel pressureControlColumns;
-        private Panel panelIncrement;
+        private TableLayoutPanel panelIncrement;
         private Panel panelAdjust;
-        private TableLayoutPanel incrementRow;
         private Label lblIncrementLabel;
-        private Button btnIncrementMinus;
         private TextBox txtIncrement;
+        private TableLayoutPanel incrementButtonsRow;
+        private Button btnIncrementMinus;
         private Button btnIncrementPlus;
-        private Label lblIncrementUnit;
 
         private Label lblAdjustPressureLabel;
         private Button btnIncrease;
@@ -225,9 +232,11 @@ namespace PrecisionPressureController.UI.Main
             statusConnPanel = new FlowLayoutPanel();
             lblStatusDot = new Label();
             lblConnectionStatus = new Label();
+            statusCenterPanel = new FlowLayoutPanel();
             lblBaudRate = new Label();
-            picLogo = new PictureBox();
+            lblStatusSeparator = new Label();
             lblLastUpdate = new Label();
+            picLogo = new PictureBox();
             panelToolbar = new Panel();
             toolbarFlow = new FlowLayoutPanel();
             lblToolbarControl = new Label();
@@ -240,10 +249,16 @@ namespace PrecisionPressureController.UI.Main
             btnTerminal = new Button();
             layoutContent = new TableLayoutPanel();
             cardCurrent = new GroupBox();
+            panelCurrentRate = new Panel();
+            flowCurrentRate = new FlowLayoutPanel();
+            lblCurrentRateLabel = new Label();
             lblCurrentRate = new Label();
             lblCurrentUnit = new Label();
             lblCurrentValue = new Label();
             cardTarget = new GroupBox();
+            panelTargetStatus = new Panel();
+            flowTargetStatus = new FlowLayoutPanel();
+            lblTargetStatusLabel = new Label();
             lblTargetStatus = new Label();
             lblTargetUnit = new Label();
             lblTargetValue = new Label();
@@ -254,17 +269,16 @@ namespace PrecisionPressureController.UI.Main
             btnGoToTarget = new Button();
             sectionPressureControl = new GroupBox();
             pressureControlColumns = new TableLayoutPanel();
-            panelIncrement = new Panel();
+            panelIncrement = new TableLayoutPanel();
             panelAdjust = new Panel();
             btnDecrease = new Button();
             btnIncrease = new Button();
             lblAdjustPressureLabel = new Label();
-            incrementRow = new TableLayoutPanel();
-            btnIncrementMinus = new Button();
-            txtIncrement = new TextBox();
-            btnIncrementPlus = new Button();
-            lblIncrementUnit = new Label();
             lblIncrementLabel = new Label();
+            txtIncrement = new TextBox();
+            incrementButtonsRow = new TableLayoutPanel();
+            btnIncrementMinus = new Button();
+            btnIncrementPlus = new Button();
             panelSystemSettings = new GroupBox();
             systemSettingsStack = new TableLayoutPanel();
             settingRampSpeed = new Panel();
@@ -299,19 +313,24 @@ namespace PrecisionPressureController.UI.Main
             panelStatusBar.SuspendLayout();
             statusLayout.SuspendLayout();
             statusConnPanel.SuspendLayout();
+            statusCenterPanel.SuspendLayout();
             ((ISupportInitialize)picLogo).BeginInit();
             panelToolbar.SuspendLayout();
             toolbarFlow.SuspendLayout();
             layoutContent.SuspendLayout();
             cardCurrent.SuspendLayout();
+            panelCurrentRate.SuspendLayout();
+            flowCurrentRate.SuspendLayout();
             cardTarget.SuspendLayout();
+            panelTargetStatus.SuspendLayout();
+            flowTargetStatus.SuspendLayout();
             sectionSetTarget.SuspendLayout();
             setTargetRow.SuspendLayout();
             sectionPressureControl.SuspendLayout();
             pressureControlColumns.SuspendLayout();
             panelIncrement.SuspendLayout();
             panelAdjust.SuspendLayout();
-            incrementRow.SuspendLayout();
+            incrementButtonsRow.SuspendLayout();
             panelSystemSettings.SuspendLayout();
             systemSettingsStack.SuspendLayout();
             settingRampSpeed.SuspendLayout();
@@ -613,33 +632,28 @@ namespace PrecisionPressureController.UI.Main
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             rootLayout.Size = new Size(1284, 746);
             rootLayout.TabIndex = 0;
-            // 
+            //
             // panelStatusBar
-            // 
+            //
             panelStatusBar.BackColor = Color.FromArgb(232, 244, 248);
             panelStatusBar.Controls.Add(statusLayout);
             panelStatusBar.Dock = DockStyle.Fill;
             panelStatusBar.Location = new Point(0, 0);
-            panelStatusBar.Margin = new Padding(0);
+            panelStatusBar.Margin = new Padding(0, 0, 0, 5);
             panelStatusBar.Name = "panelStatusBar";
             panelStatusBar.Padding = new Padding(16, 0, 16, 0);
-            panelStatusBar.Size = new Size(1284, 50);
+            panelStatusBar.Size = new Size(1284, 45);
             panelStatusBar.TabIndex = 0;
-            // 
-            // statusLayout
-            // 
-            statusLayout.ColumnCount = 7;
-            statusLayout.ColumnStyles.Add(new ColumnStyle());
-            statusLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            statusLayout.ColumnStyles.Add(new ColumnStyle());
-            statusLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            statusLayout.ColumnStyles.Add(new ColumnStyle());
-            statusLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            statusLayout.ColumnStyles.Add(new ColumnStyle());
+            //
+            // statusLayout - 3 columns: 25% | 50% | 25%
+            //
+            statusLayout.ColumnCount = 3;
+            statusLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            statusLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            statusLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             statusLayout.Controls.Add(statusConnPanel, 0, 0);
-            statusLayout.Controls.Add(lblBaudRate, 2, 0);
-            statusLayout.Controls.Add(picLogo, 6, 0);
-            statusLayout.Controls.Add(lblLastUpdate, 4, 0);
+            statusLayout.Controls.Add(statusCenterPanel, 1, 0);
+            statusLayout.Controls.Add(picLogo, 2, 0);
             statusLayout.Dock = DockStyle.Fill;
             statusLayout.Location = new Point(16, 0);
             statusLayout.Margin = new Padding(0);
@@ -648,74 +662,99 @@ namespace PrecisionPressureController.UI.Main
             statusLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             statusLayout.Size = new Size(1252, 50);
             statusLayout.TabIndex = 0;
-            // 
-            // statusConnPanel
-            // 
+            //
+            // statusConnPanel - left: ● Connected (COM3)
+            //
             statusConnPanel.AutoSize = true;
             statusConnPanel.Controls.Add(lblStatusDot);
             statusConnPanel.Controls.Add(lblConnectionStatus);
+            statusConnPanel.Dock = DockStyle.Fill;
             statusConnPanel.Location = new Point(0, 0);
             statusConnPanel.Margin = new Padding(0);
             statusConnPanel.Name = "statusConnPanel";
-            statusConnPanel.Size = new Size(137, 50);
+            statusConnPanel.Size = new Size(313, 50);
             statusConnPanel.TabIndex = 0;
             statusConnPanel.WrapContents = false;
-            // 
+            //
             // lblStatusDot
-            // 
-            lblStatusDot.Font = new Font("Segoe UI", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblStatusDot.Location = new Point(0, 5);
-            lblStatusDot.Margin = new Padding(0, 5, 8, 0);
+            //
+            lblStatusDot.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblStatusDot.Location = new Point(0, 0);
+            lblStatusDot.Margin = new Padding(0, 0, 6, 0);
             lblStatusDot.Name = "lblStatusDot";
-            lblStatusDot.Size = new Size(50, 45);
+            lblStatusDot.Size = new Size(36, 50);
             lblStatusDot.TabIndex = 0;
-            lblStatusDot.Text = "●";
+            lblStatusDot.Text = "\u25CF";
             lblStatusDot.TextAlign = ContentAlignment.MiddleCenter;
-            // 
+            //
             // lblConnectionStatus
-            // 
-            lblConnectionStatus.AutoSize = true;
-            lblConnectionStatus.Font = new Font("Segoe UI", 9F);
-            lblConnectionStatus.Location = new Point(58, 20);
-            lblConnectionStatus.Margin = new Padding(0, 20, 0, 0);
+            //
+            lblConnectionStatus.Font = new Font("Segoe UI", 11F);
+            lblConnectionStatus.Location = new Point(32, 0);
+            lblConnectionStatus.Margin = new Padding(0);
             lblConnectionStatus.Name = "lblConnectionStatus";
-            lblConnectionStatus.Size = new Size(79, 15);
+            lblConnectionStatus.Size = new Size(200, 50);
             lblConnectionStatus.TabIndex = 1;
             lblConnectionStatus.Text = "Disconnected";
-            // 
+            lblConnectionStatus.TextAlign = ContentAlignment.MiddleLeft;
+            //
+            // statusCenterPanel - center: Baud · Last update
+            //
+            statusCenterPanel.Anchor = AnchorStyles.None;
+            statusCenterPanel.Controls.Add(lblBaudRate);
+            statusCenterPanel.Controls.Add(lblStatusSeparator);
+            statusCenterPanel.Controls.Add(lblLastUpdate);
+            statusCenterPanel.Location = new Point(400, 0);
+            statusCenterPanel.Margin = new Padding(0);
+            statusCenterPanel.Name = "statusCenterPanel";
+            statusCenterPanel.Size = new Size(300, 50);
+            statusCenterPanel.TabIndex = 1;
+            statusCenterPanel.WrapContents = false;
+            //
             // lblBaudRate
-            // 
-            lblBaudRate.AutoSize = true;
-            lblBaudRate.Font = new Font("Segoe UI", 9F);
-            lblBaudRate.Location = new Point(157, 16);
-            lblBaudRate.Margin = new Padding(0, 16, 0, 0);
+            //
+            lblBaudRate.Font = new Font("Segoe UI", 11F);
+            lblBaudRate.Location = new Point(0, 0);
+            lblBaudRate.Margin = new Padding(0);
             lblBaudRate.Name = "lblBaudRate";
-            lblBaudRate.Size = new Size(70, 15);
-            lblBaudRate.TabIndex = 2;
-            lblBaudRate.Text = "Baud: 19200";
+            lblBaudRate.Size = new Size(100, 50);
+            lblBaudRate.TabIndex = 0;
+            lblBaudRate.Text = "19200 baud";
+            lblBaudRate.TextAlign = ContentAlignment.MiddleCenter;
             lblBaudRate.Click += lblBaudRate_Click;
-            // 
+            //
+            // lblStatusSeparator
+            //
+            lblStatusSeparator.Font = new Font("Segoe UI", 11F);
+            lblStatusSeparator.Location = new Point(90, 0);
+            lblStatusSeparator.Margin = new Padding(8, 0, 8, 0);
+            lblStatusSeparator.Name = "lblStatusSeparator";
+            lblStatusSeparator.Size = new Size(14, 50);
+            lblStatusSeparator.TabIndex = 1;
+            lblStatusSeparator.Text = "\u00B7";
+            lblStatusSeparator.TextAlign = ContentAlignment.MiddleCenter;
+            //
+            // lblLastUpdate
+            //
+            lblLastUpdate.Font = new Font("Segoe UI", 11F);
+            lblLastUpdate.Location = new Point(120, 0);
+            lblLastUpdate.Margin = new Padding(0);
+            lblLastUpdate.Name = "lblLastUpdate";
+            lblLastUpdate.Size = new Size(160, 50);
+            lblLastUpdate.TabIndex = 2;
+            lblLastUpdate.Text = "Updated 0.5s ago";
+            lblLastUpdate.TextAlign = ContentAlignment.MiddleCenter;
+            //
             // picLogo
-            // 
+            //
             picLogo.Anchor = AnchorStyles.Right;
             picLogo.Location = new Point(1072, 3);
-            picLogo.Margin = new Padding(0, 2, 0, 0);
+            picLogo.Margin = new Padding(0);
             picLogo.Name = "picLogo";
             picLogo.Size = new Size(180, 45);
             picLogo.SizeMode = PictureBoxSizeMode.Zoom;
-            picLogo.TabIndex = 6;
+            picLogo.TabIndex = 2;
             picLogo.TabStop = false;
-            // 
-            // lblLastUpdate
-            // 
-            lblLastUpdate.AutoSize = true;
-            lblLastUpdate.Font = new Font("Segoe UI", 9F);
-            lblLastUpdate.Location = new Point(247, 16);
-            lblLastUpdate.Margin = new Padding(0, 16, 0, 0);
-            lblLastUpdate.Name = "lblLastUpdate";
-            lblLastUpdate.Size = new Size(117, 15);
-            lblLastUpdate.TabIndex = 4;
-            lblLastUpdate.Text = "Last update: 0.5s ago";
             // 
             // panelToolbar
             // 
@@ -838,58 +877,93 @@ namespace PrecisionPressureController.UI.Main
             // layoutContent
             //
             layoutContent.BackColor = Color.White;
-            layoutContent.ColumnCount = 5;
-            layoutContent.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 400F));
-            layoutContent.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            layoutContent.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 400F));
-            layoutContent.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            layoutContent.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 400F));
+            layoutContent.ColumnCount = 3;
+            layoutContent.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+            layoutContent.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+            layoutContent.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
             layoutContent.Controls.Add(cardCurrent, 0, 0);
-            layoutContent.Controls.Add(cardTarget, 2, 0);
-            layoutContent.Controls.Add(panelSystemSettings, 4, 0);
+            layoutContent.Controls.Add(cardTarget, 1, 0);
+            layoutContent.Controls.Add(panelSystemSettings, 2, 0);
             layoutContent.Controls.Add(sectionSetTarget, 0, 1);
-            layoutContent.SetColumnSpan(sectionSetTarget, 3);
-            layoutContent.Controls.Add(panelStatusInfo, 4, 1);
+            layoutContent.SetColumnSpan(sectionSetTarget, 2);
+            layoutContent.Controls.Add(panelStatusInfo, 2, 1);
             layoutContent.SetRowSpan(panelStatusInfo, 2);
             layoutContent.Controls.Add(sectionPressureControl, 0, 2);
-            layoutContent.SetColumnSpan(sectionPressureControl, 3);
+            layoutContent.SetColumnSpan(sectionPressureControl, 2);
             layoutContent.Dock = DockStyle.Fill;
             layoutContent.Location = new Point(0, 95);
             layoutContent.Margin = new Padding(0);
             layoutContent.Name = "layoutContent";
             layoutContent.Padding = new Padding(20);
             layoutContent.RowCount = 3;
-            layoutContent.RowStyles.Add(new RowStyle(SizeType.Absolute, 240F));
-            layoutContent.RowStyles.Add(new RowStyle(SizeType.Absolute, 136F));
-            layoutContent.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layoutContent.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
+            layoutContent.RowStyles.Add(new RowStyle(SizeType.Percent, 30F));
+            layoutContent.RowStyles.Add(new RowStyle(SizeType.Percent, 30F));
             layoutContent.Size = new Size(1284, 651);
             layoutContent.TabIndex = 2;
             //
             // cardCurrent
             //
             cardCurrent.BackColor = Color.FromArgb(250, 250, 250);
-            cardCurrent.Controls.Add(lblCurrentRate);
+            cardCurrent.Controls.Add(panelCurrentRate);
             cardCurrent.Controls.Add(lblCurrentUnit);
             cardCurrent.Controls.Add(lblCurrentValue);
+            cardCurrent.Dock = DockStyle.Fill;
             cardCurrent.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             cardCurrent.Location = new Point(20, 20);
-            cardCurrent.Margin = new Padding(0);
+            cardCurrent.Margin = new Padding(0, 0, 5, 5);
             cardCurrent.Name = "cardCurrent";
             cardCurrent.Padding = new Padding(20, 5, 20, 10);
             cardCurrent.Size = new Size(400, 240);
             cardCurrent.TabIndex = 0;
             cardCurrent.Text = "CURRENT PRESSURE";
-            // 
-            // lblCurrentRate
             //
-            lblCurrentRate.Dock = DockStyle.Top;
+            // panelCurrentRate - container for centered Rate row
+            //
+            panelCurrentRate.Controls.Add(flowCurrentRate);
+            panelCurrentRate.Dock = DockStyle.Top;
+            panelCurrentRate.Location = new Point(0, 155);
+            panelCurrentRate.Margin = new Padding(0);
+            panelCurrentRate.Name = "panelCurrentRate";
+            panelCurrentRate.Size = new Size(398, 25);
+            panelCurrentRate.TabIndex = 0;
+            //
+            // flowCurrentRate - centered "Rate:" + value
+            //
+            flowCurrentRate.Anchor = AnchorStyles.None;
+            flowCurrentRate.AutoSize = true;
+            flowCurrentRate.Controls.Add(lblCurrentRateLabel);
+            flowCurrentRate.Controls.Add(lblCurrentRate);
+            flowCurrentRate.Location = new Point(100, 0);
+            flowCurrentRate.Margin = new Padding(0);
+            flowCurrentRate.Name = "flowCurrentRate";
+            flowCurrentRate.Size = new Size(200, 25);
+            flowCurrentRate.TabIndex = 0;
+            flowCurrentRate.WrapContents = false;
+            //
+            // lblCurrentRateLabel - fixed "Rate:" label
+            //
+            lblCurrentRateLabel.AutoSize = true;
+            lblCurrentRateLabel.Font = new Font("Segoe UI", 12F);
+            lblCurrentRateLabel.Location = new Point(0, 0);
+            lblCurrentRateLabel.Margin = new Padding(0, 0, 4, 0);
+            lblCurrentRateLabel.Name = "lblCurrentRateLabel";
+            lblCurrentRateLabel.Size = new Size(46, 25);
+            lblCurrentRateLabel.TabIndex = 0;
+            lblCurrentRateLabel.Text = "Rate:";
+            lblCurrentRateLabel.TextAlign = ContentAlignment.MiddleCenter;
+            //
+            // lblCurrentRate - dynamic value
+            //
+            lblCurrentRate.AutoSize = true;
             lblCurrentRate.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblCurrentRate.Location = new Point(0, 155);
+            lblCurrentRate.Location = new Point(50, 0);
+            lblCurrentRate.Margin = new Padding(0);
             lblCurrentRate.Name = "lblCurrentRate";
-            lblCurrentRate.Size = new Size(398, 25);
-            lblCurrentRate.TabIndex = 0;
+            lblCurrentRate.Size = new Size(150, 25);
+            lblCurrentRate.TabIndex = 1;
             lblCurrentRate.Text = "→ 0.0 PSIG/s";
-            lblCurrentRate.TextAlign = ContentAlignment.MiddleCenter;
+            lblCurrentRate.TextAlign = ContentAlignment.MiddleLeft;
             //
             // lblCurrentUnit
             //
@@ -916,28 +990,65 @@ namespace PrecisionPressureController.UI.Main
             // cardTarget
             //
             cardTarget.BackColor = Color.FromArgb(250, 250, 250);
-            cardTarget.Controls.Add(lblTargetStatus);
+            cardTarget.Controls.Add(panelTargetStatus);
             cardTarget.Controls.Add(lblTargetUnit);
             cardTarget.Controls.Add(lblTargetValue);
+            cardTarget.Dock = DockStyle.Fill;
             cardTarget.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             cardTarget.Location = new Point(440, 20);
-            cardTarget.Margin = new Padding(0);
+            cardTarget.Margin = new Padding(5, 0, 5, 5);
             cardTarget.Name = "cardTarget";
             cardTarget.Padding = new Padding(20, 5, 20, 10);
             cardTarget.Size = new Size(400, 240);
             cardTarget.TabIndex = 2;
             cardTarget.Text = "TARGET PRESSURE";
-            // 
-            // lblTargetStatus
             //
-            lblTargetStatus.Dock = DockStyle.Top;
+            // panelTargetStatus - container for centered Status row
+            //
+            panelTargetStatus.Controls.Add(flowTargetStatus);
+            panelTargetStatus.Dock = DockStyle.Top;
+            panelTargetStatus.Location = new Point(0, 155);
+            panelTargetStatus.Margin = new Padding(0);
+            panelTargetStatus.Name = "panelTargetStatus";
+            panelTargetStatus.Size = new Size(398, 25);
+            panelTargetStatus.TabIndex = 0;
+            //
+            // flowTargetStatus - centered "Status:" + value
+            //
+            flowTargetStatus.Anchor = AnchorStyles.None;
+            flowTargetStatus.AutoSize = true;
+            flowTargetStatus.Controls.Add(lblTargetStatusLabel);
+            flowTargetStatus.Controls.Add(lblTargetStatus);
+            flowTargetStatus.Location = new Point(100, 0);
+            flowTargetStatus.Margin = new Padding(0);
+            flowTargetStatus.Name = "flowTargetStatus";
+            flowTargetStatus.Size = new Size(200, 25);
+            flowTargetStatus.TabIndex = 0;
+            flowTargetStatus.WrapContents = false;
+            //
+            // lblTargetStatusLabel - fixed "Status:" label
+            //
+            lblTargetStatusLabel.AutoSize = true;
+            lblTargetStatusLabel.Font = new Font("Segoe UI", 12F);
+            lblTargetStatusLabel.Location = new Point(0, 0);
+            lblTargetStatusLabel.Margin = new Padding(0, 0, 4, 0);
+            lblTargetStatusLabel.Name = "lblTargetStatusLabel";
+            lblTargetStatusLabel.Size = new Size(60, 25);
+            lblTargetStatusLabel.TabIndex = 0;
+            lblTargetStatusLabel.Text = "Status:";
+            lblTargetStatusLabel.TextAlign = ContentAlignment.MiddleCenter;
+            //
+            // lblTargetStatus - dynamic value
+            //
+            lblTargetStatus.AutoSize = true;
             lblTargetStatus.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblTargetStatus.Location = new Point(0, 155);
+            lblTargetStatus.Location = new Point(64, 0);
+            lblTargetStatus.Margin = new Padding(0);
             lblTargetStatus.Name = "lblTargetStatus";
-            lblTargetStatus.Size = new Size(398, 25);
-            lblTargetStatus.TabIndex = 0;
+            lblTargetStatus.Size = new Size(150, 25);
+            lblTargetStatus.TabIndex = 1;
             lblTargetStatus.Text = "At target";
-            lblTargetStatus.TextAlign = ContentAlignment.MiddleCenter;
+            lblTargetStatus.TextAlign = ContentAlignment.MiddleLeft;
             //
             // lblTargetUnit
             //
@@ -965,9 +1076,10 @@ namespace PrecisionPressureController.UI.Main
             //
             sectionSetTarget.BackColor = Color.FromArgb(250, 250, 250);
             sectionSetTarget.Controls.Add(setTargetRow);
+            sectionSetTarget.Dock = DockStyle.Fill;
             sectionSetTarget.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             sectionSetTarget.Location = new Point(20, 260);
-            sectionSetTarget.Margin = new Padding(0);
+            sectionSetTarget.Margin = new Padding(0, 5, 5, 5);
             sectionSetTarget.Name = "sectionSetTarget";
             sectionSetTarget.Padding = new Padding(18, 5, 18, 10);
             sectionSetTarget.Size = new Size(820, 136);
@@ -976,25 +1088,21 @@ namespace PrecisionPressureController.UI.Main
             // 
             // setTargetRow
             // 
-            setTargetRow.ColumnCount = 4;
-            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 70F));
-            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 15F));
-            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170F));
-            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 70F));
-            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 15F));
-            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170F));
-            setTargetRow.Controls.Add(txtTargetInput, 0, 0);
-            setTargetRow.Controls.Add(lblTargetInputUnit, 1, 0);
-            setTargetRow.Controls.Add(btnGoToTarget, 3, 0);
-            setTargetRow.Dock = DockStyle.Top;
+            setTargetRow.ColumnCount = 3;
+            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55F));
+            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10F));
+            setTargetRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35F));
+            setTargetRow.Controls.Add(txtTargetInput, 0, 1);
+            setTargetRow.Controls.Add(lblTargetInputUnit, 1, 1);
+            setTargetRow.Controls.Add(btnGoToTarget, 2, 1);
+            setTargetRow.Dock = DockStyle.Fill;
             setTargetRow.Location = new Point(18, 25);
             setTargetRow.Margin = new Padding(0);
             setTargetRow.Name = "setTargetRow";
-            setTargetRow.RowCount = 1;
-            setTargetRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            setTargetRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            setTargetRow.RowCount = 3;
+            setTargetRow.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            setTargetRow.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            setTargetRow.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             setTargetRow.Size = new Size(782, 50);
             setTargetRow.TabIndex = 0;
             // 
@@ -1037,7 +1145,7 @@ namespace PrecisionPressureController.UI.Main
             sectionPressureControl.Dock = DockStyle.Fill;
             sectionPressureControl.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             sectionPressureControl.Location = new Point(20, 396);
-            sectionPressureControl.Margin = new Padding(0);
+            sectionPressureControl.Margin = new Padding(0, 5, 5, 0);
             sectionPressureControl.Name = "sectionPressureControl";
             sectionPressureControl.Padding = new Padding(18, 5, 18, 10);
             sectionPressureControl.Size = new Size(820, 215);
@@ -1061,15 +1169,23 @@ namespace PrecisionPressureController.UI.Main
             pressureControlColumns.Size = new Size(782, 155);
             pressureControlColumns.TabIndex = 0;
             //
-            // panelIncrement - left column
+            // panelIncrement - left column (vertical centered stack)
             //
-            panelIncrement.Controls.Add(incrementRow);
-            panelIncrement.Controls.Add(lblIncrementLabel);
+            panelIncrement.ColumnCount = 1;
+            panelIncrement.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            panelIncrement.RowCount = 5;
+            panelIncrement.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            panelIncrement.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
+            panelIncrement.RowStyles.Add(new RowStyle(SizeType.Absolute, 35F));
+            panelIncrement.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            panelIncrement.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            panelIncrement.Controls.Add(lblIncrementLabel, 0, 1);
+            panelIncrement.Controls.Add(txtIncrement, 0, 2);
+            panelIncrement.Controls.Add(incrementButtonsRow, 0, 3);
             panelIncrement.Dock = DockStyle.Fill;
             panelIncrement.Location = new Point(0, 0);
             panelIncrement.Margin = new Padding(0);
             panelIncrement.Name = "panelIncrement";
-            panelIncrement.Padding = new Padding(0);
             panelIncrement.Size = new Size(381, 155);
             panelIncrement.TabIndex = 0;
             //
@@ -1122,90 +1238,78 @@ namespace PrecisionPressureController.UI.Main
             lblAdjustPressureLabel.Text = "Adjust Pressure:";
             lblAdjustPressureLabel.TextAlign = ContentAlignment.MiddleLeft;
             //
-            // incrementRow
-            //
-            incrementRow.ColumnCount = 4;
-            incrementRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 46F));
-            incrementRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
-            incrementRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 46F));
-            incrementRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 70F));
-            incrementRow.Controls.Add(btnIncrementMinus, 0, 0);
-            incrementRow.Controls.Add(txtIncrement, 1, 0);
-            incrementRow.Controls.Add(btnIncrementPlus, 2, 0);
-            incrementRow.Controls.Add(lblIncrementUnit, 3, 0);
-            incrementRow.Dock = DockStyle.Top;
-            incrementRow.Location = new Point(0, 25);
-            incrementRow.Margin = new Padding(0);
-            incrementRow.Name = "incrementRow";
-            incrementRow.RowCount = 1;
-            incrementRow.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            incrementRow.Size = new Size(381, 40);
-            incrementRow.TabIndex = 3;
-            // 
-            // btnIncrementMinus
-            // 
-            btnIncrementMinus.Dock = DockStyle.Fill;
-            btnIncrementMinus.FlatStyle = FlatStyle.Flat;
-            btnIncrementMinus.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            btnIncrementMinus.Location = new Point(3, 3);
-            btnIncrementMinus.Name = "btnIncrementMinus";
-            btnIncrementMinus.Size = new Size(40, 34);
-            btnIncrementMinus.TabIndex = 0;
-            btnIncrementMinus.Text = "−";
-            // 
-            // txtIncrement
-            // 
-            txtIncrement.Dock = DockStyle.Fill;
-            txtIncrement.Font = new Font("Courier New", 12F, FontStyle.Bold);
-            txtIncrement.Location = new Point(49, 3);
-            txtIncrement.Name = "txtIncrement";
-            txtIncrement.Size = new Size(104, 26);
-            txtIncrement.TabIndex = 1;
-            txtIncrement.Text = "5.0";
-            txtIncrement.TextAlign = HorizontalAlignment.Center;
-            // 
-            // btnIncrementPlus
-            // 
-            btnIncrementPlus.Dock = DockStyle.Fill;
-            btnIncrementPlus.FlatStyle = FlatStyle.Flat;
-            btnIncrementPlus.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            btnIncrementPlus.Location = new Point(159, 3);
-            btnIncrementPlus.Name = "btnIncrementPlus";
-            btnIncrementPlus.Size = new Size(40, 34);
-            btnIncrementPlus.TabIndex = 2;
-            btnIncrementPlus.Text = "+";
-            // 
-            // lblIncrementUnit
-            // 
-            lblIncrementUnit.Dock = DockStyle.Fill;
-            lblIncrementUnit.Font = new Font("Segoe UI", 10F);
-            lblIncrementUnit.Location = new Point(210, 0);
-            lblIncrementUnit.Margin = new Padding(8, 0, 0, 0);
-            lblIncrementUnit.Name = "lblIncrementUnit";
-            lblIncrementUnit.Size = new Size(62, 40);
-            lblIncrementUnit.TabIndex = 3;
-            lblIncrementUnit.Text = "PSIG";
-            lblIncrementUnit.TextAlign = ContentAlignment.MiddleLeft;
-            //
             // lblIncrementLabel
             //
-            lblIncrementLabel.Dock = DockStyle.Top;
+            lblIncrementLabel.Dock = DockStyle.Fill;
             lblIncrementLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblIncrementLabel.Location = new Point(0, 0);
             lblIncrementLabel.Margin = new Padding(0);
             lblIncrementLabel.Name = "lblIncrementLabel";
             lblIncrementLabel.Size = new Size(381, 25);
-            lblIncrementLabel.TabIndex = 4;
-            lblIncrementLabel.Text = "Increment:";
-            lblIncrementLabel.TextAlign = ContentAlignment.MiddleLeft;
+            lblIncrementLabel.TabIndex = 0;
+            lblIncrementLabel.Text = "Increment (PSIG)";
+            lblIncrementLabel.TextAlign = ContentAlignment.BottomCenter;
+            //
+            // txtIncrement
+            //
+            txtIncrement.Anchor = AnchorStyles.None;
+            txtIncrement.Font = new Font("Courier New", 14F, FontStyle.Bold);
+            txtIncrement.Location = new Point(115, 0);
+            txtIncrement.Name = "txtIncrement";
+            txtIncrement.Size = new Size(150, 29);
+            txtIncrement.TabIndex = 1;
+            txtIncrement.Text = "5.0";
+            txtIncrement.TextAlign = HorizontalAlignment.Center;
+            //
+            // incrementButtonsRow
+            //
+            incrementButtonsRow.ColumnCount = 3;
+            incrementButtonsRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            incrementButtonsRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 10F));
+            incrementButtonsRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            incrementButtonsRow.Controls.Add(btnIncrementMinus, 0, 0);
+            incrementButtonsRow.Controls.Add(btnIncrementPlus, 2, 0);
+            incrementButtonsRow.Dock = DockStyle.Fill;
+            incrementButtonsRow.Location = new Point(0, 0);
+            incrementButtonsRow.Margin = new Padding(40, 0, 40, 0);
+            incrementButtonsRow.Name = "incrementButtonsRow";
+            incrementButtonsRow.RowCount = 1;
+            incrementButtonsRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            incrementButtonsRow.Size = new Size(301, 40);
+            incrementButtonsRow.TabIndex = 2;
+            //
+            // btnIncrementMinus
+            //
+            btnIncrementMinus.Dock = DockStyle.Fill;
+            btnIncrementMinus.FlatStyle = FlatStyle.Flat;
+            btnIncrementMinus.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            btnIncrementMinus.Location = new Point(0, 0);
+            btnIncrementMinus.Margin = new Padding(0);
+            btnIncrementMinus.Name = "btnIncrementMinus";
+            btnIncrementMinus.Size = new Size(145, 40);
+            btnIncrementMinus.TabIndex = 0;
+            btnIncrementMinus.Text = "−";
+            //
+            // btnIncrementPlus
+            //
+            btnIncrementPlus.Dock = DockStyle.Fill;
+            btnIncrementPlus.FlatStyle = FlatStyle.Flat;
+            btnIncrementPlus.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            btnIncrementPlus.Location = new Point(155, 0);
+            btnIncrementPlus.Margin = new Padding(0);
+            btnIncrementPlus.Name = "btnIncrementPlus";
+            btnIncrementPlus.Size = new Size(146, 40);
+            btnIncrementPlus.TabIndex = 1;
+            btnIncrementPlus.Text = "+";
             //
             // panelSystemSettings
             //
             panelSystemSettings.BackColor = Color.FromArgb(250, 250, 250);
             panelSystemSettings.Controls.Add(systemSettingsStack);
+            panelSystemSettings.Dock = DockStyle.Fill;
             panelSystemSettings.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             panelSystemSettings.Location = new Point(860, 20);
-            panelSystemSettings.Margin = new Padding(0);
+            panelSystemSettings.Margin = new Padding(5, 0, 0, 5);
             panelSystemSettings.Name = "panelSystemSettings";
             panelSystemSettings.Padding = new Padding(16);
             panelSystemSettings.Size = new Size(400, 240);
@@ -1420,9 +1524,10 @@ namespace PrecisionPressureController.UI.Main
             //
             panelStatusInfo.BackColor = Color.FromArgb(227, 242, 253);
             panelStatusInfo.Controls.Add(lblStatusInfoText);
+            panelStatusInfo.Dock = DockStyle.Fill;
             panelStatusInfo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             panelStatusInfo.Location = new Point(860, 260);
-            panelStatusInfo.Margin = new Padding(0);
+            panelStatusInfo.Margin = new Padding(5, 5, 0, 0);
             panelStatusInfo.Name = "panelStatusInfo";
             panelStatusInfo.Padding = new Padding(16);
             panelStatusInfo.Size = new Size(400, 351);
@@ -1590,22 +1695,30 @@ namespace PrecisionPressureController.UI.Main
             statusLayout.PerformLayout();
             statusConnPanel.ResumeLayout(false);
             statusConnPanel.PerformLayout();
+            statusCenterPanel.ResumeLayout(false);
+            statusCenterPanel.PerformLayout();
             ((ISupportInitialize)picLogo).EndInit();
             panelToolbar.ResumeLayout(false);
             toolbarFlow.ResumeLayout(false);
             toolbarFlow.PerformLayout();
             layoutContent.ResumeLayout(false);
             cardCurrent.ResumeLayout(false);
+            panelCurrentRate.ResumeLayout(false);
+            flowCurrentRate.ResumeLayout(false);
+            flowCurrentRate.PerformLayout();
             cardTarget.ResumeLayout(false);
+            panelTargetStatus.ResumeLayout(false);
+            flowTargetStatus.ResumeLayout(false);
+            flowTargetStatus.PerformLayout();
             sectionSetTarget.ResumeLayout(false);
             setTargetRow.ResumeLayout(false);
             setTargetRow.PerformLayout();
             sectionPressureControl.ResumeLayout(false);
             pressureControlColumns.ResumeLayout(false);
             panelIncrement.ResumeLayout(false);
+            panelIncrement.PerformLayout();
             panelAdjust.ResumeLayout(false);
-            incrementRow.ResumeLayout(false);
-            incrementRow.PerformLayout();
+            incrementButtonsRow.ResumeLayout(false);
             panelSystemSettings.ResumeLayout(false);
             systemSettingsStack.ResumeLayout(false);
             settingRampSpeed.ResumeLayout(false);

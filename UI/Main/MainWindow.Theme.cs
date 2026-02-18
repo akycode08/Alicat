@@ -125,6 +125,7 @@ namespace PrecisionPressureController.UI.Main
             // lblStatusDot.ForeColor устанавливается через UI_UpdateConnectionStatus, не здесь
             lblConnectionStatus.ForeColor = lightTextSecondary;
             lblBaudRate.ForeColor = lightTextSecondary;
+            lblStatusSeparator.ForeColor = lightTextMuted;
             lblLastUpdate.ForeColor = lightTextSecondary;
 
             panelToolbar.BackColor = lightBgWindow;
@@ -137,12 +138,14 @@ namespace PrecisionPressureController.UI.Main
             cardCurrent.ForeColor = lightTextMuted;
             lblCurrentValue.ForeColor = lightAccentBlue;
             lblCurrentUnit.ForeColor = lightTextMuted;
+            lblCurrentRateLabel.ForeColor = lightTextMuted;
             lblCurrentRate.ForeColor = lightAccentGreen;
 
             cardTarget.BackColor = lightBgSection;
             cardTarget.ForeColor = lightTextMuted;
             lblTargetValue.ForeColor = lightAccentGold;
             lblTargetUnit.ForeColor = lightTextMuted;
+            lblTargetStatusLabel.ForeColor = lightTextMuted;
             lblTargetStatus.ForeColor = lightAccentGreen;
 
             sectionSetTarget.BackColor = lightBgSection;
@@ -159,7 +162,6 @@ namespace PrecisionPressureController.UI.Main
             lblIncrementLabel.ForeColor = lightTextSecondary;
             txtIncrement.BackColor = lightBgWindow;
             txtIncrement.ForeColor = lightTextPrimary;
-            lblIncrementUnit.ForeColor = lightTextMuted;
             lblAdjustPressureLabel.ForeColor = lightTextMuted;
 
             btnIncrementMinus.BackColor = lightBgWindow;
@@ -233,6 +235,7 @@ namespace PrecisionPressureController.UI.Main
             // lblStatusDot.ForeColor устанавливается через UI_UpdateConnectionStatus, не здесь
             lblConnectionStatus.ForeColor = darkTextSecondary;
             lblBaudRate.ForeColor = darkTextSecondary;
+            lblStatusSeparator.ForeColor = darkTextMuted;
             lblLastUpdate.ForeColor = darkTextSecondary;
 
             panelToolbar.BackColor = darkBgWindow;
@@ -245,12 +248,14 @@ namespace PrecisionPressureController.UI.Main
             cardCurrent.ForeColor = darkTextMuted;
             lblCurrentValue.ForeColor = darkAccentBlue;
             lblCurrentUnit.ForeColor = darkTextMuted;
+            lblCurrentRateLabel.ForeColor = darkTextMuted;
             lblCurrentRate.ForeColor = darkAccentGreen;
 
             cardTarget.BackColor = darkBgSection;
             cardTarget.ForeColor = darkTextMuted;
             lblTargetValue.ForeColor = darkAccentGold;
             lblTargetUnit.ForeColor = darkTextMuted;
+            lblTargetStatusLabel.ForeColor = darkTextMuted;
             lblTargetStatus.ForeColor = darkAccentGreen;
 
             sectionSetTarget.BackColor = darkBgSection;
@@ -267,7 +272,6 @@ namespace PrecisionPressureController.UI.Main
             lblIncrementLabel.ForeColor = darkTextSecondary;
             txtIncrement.BackColor = darkBgWindow;
             txtIncrement.ForeColor = darkTextPrimary;
-            lblIncrementUnit.ForeColor = darkTextMuted;
             lblAdjustPressureLabel.ForeColor = darkTextMuted;
 
             btnIncrementMinus.BackColor = darkBgWindow;
