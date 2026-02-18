@@ -134,19 +134,19 @@ namespace PrecisionPressureController.UI.Main
             layoutContent.BackColor = lightBgWindow;
 
             cardCurrent.BackColor = lightBgSection;
-            lblCurrentTitle.ForeColor = lightTextMuted;
+            cardCurrent.ForeColor = lightTextMuted;
             lblCurrentValue.ForeColor = lightAccentBlue;
             lblCurrentUnit.ForeColor = lightTextMuted;
             lblCurrentRate.ForeColor = lightAccentGreen;
 
             cardTarget.BackColor = lightBgSection;
-            lblTargetTitle.ForeColor = lightTextMuted;
+            cardTarget.ForeColor = lightTextMuted;
             lblTargetValue.ForeColor = lightAccentGold;
             lblTargetUnit.ForeColor = lightTextMuted;
             lblTargetStatus.ForeColor = lightAccentGreen;
 
             sectionSetTarget.BackColor = lightBgSection;
-            lblSetTargetTitle.ForeColor = lightTextSecondary;
+            sectionSetTarget.ForeColor = lightTextSecondary;
             txtTargetInput.BackColor = lightBgWindow;
             txtTargetInput.ForeColor = lightTextPrimary;
             lblTargetInputUnit.ForeColor = lightTextMuted;
@@ -155,7 +155,7 @@ namespace PrecisionPressureController.UI.Main
             btnGoToTarget.ForeColor = Color.White;
 
             sectionPressureControl.BackColor = lightBgSection;
-            lblPressureControlTitle.ForeColor = lightTextSecondary;
+            sectionPressureControl.ForeColor = lightTextSecondary;
             lblIncrementLabel.ForeColor = lightTextSecondary;
             txtIncrement.BackColor = lightBgWindow;
             txtIncrement.ForeColor = lightTextPrimary;
@@ -179,7 +179,7 @@ namespace PrecisionPressureController.UI.Main
             btnDecrease.FlatAppearance.BorderColor = lightAccentBlue;
 
             panelSystemSettings.BackColor = lightBgSection;
-            lblSystemSettingsTitle.ForeColor = lightTextSecondary;
+            panelSystemSettings.ForeColor = lightTextSecondary;
 
             stripRampSpeed.BackColor = lightAccentBlue;
             stripMaxPressure.BackColor = lightAccentBlue;
@@ -198,7 +198,7 @@ namespace PrecisionPressureController.UI.Main
             lblMaxIncrementValue.ForeColor = lightAccentBlue;
 
             panelStatusInfo.BackColor = Color.FromArgb(227, 242, 253);
-            lblStatusInfoTitle.ForeColor = Color.FromArgb(21, 101, 192);
+            panelStatusInfo.ForeColor = Color.FromArgb(21, 101, 192);
             lblStatusInfoText.BackColor = Color.FromArgb(227, 242, 253);
             lblStatusInfoText.ForeColor = lightTextSecondary;
 
@@ -242,19 +242,19 @@ namespace PrecisionPressureController.UI.Main
             layoutContent.BackColor = darkBgWindow;
 
             cardCurrent.BackColor = darkBgSection;
-            lblCurrentTitle.ForeColor = darkTextMuted;
+            cardCurrent.ForeColor = darkTextMuted;
             lblCurrentValue.ForeColor = darkAccentBlue;
             lblCurrentUnit.ForeColor = darkTextMuted;
             lblCurrentRate.ForeColor = darkAccentGreen;
 
             cardTarget.BackColor = darkBgSection;
-            lblTargetTitle.ForeColor = darkTextMuted;
+            cardTarget.ForeColor = darkTextMuted;
             lblTargetValue.ForeColor = darkAccentGold;
             lblTargetUnit.ForeColor = darkTextMuted;
             lblTargetStatus.ForeColor = darkAccentGreen;
 
             sectionSetTarget.BackColor = darkBgSection;
-            lblSetTargetTitle.ForeColor = darkTextSecondary;
+            sectionSetTarget.ForeColor = darkTextSecondary;
             txtTargetInput.BackColor = darkBgWindow;
             txtTargetInput.ForeColor = darkTextPrimary;
             lblTargetInputUnit.ForeColor = darkTextMuted;
@@ -263,7 +263,7 @@ namespace PrecisionPressureController.UI.Main
             btnGoToTarget.ForeColor = Color.White;
 
             sectionPressureControl.BackColor = darkBgSection;
-            lblPressureControlTitle.ForeColor = darkTextSecondary;
+            sectionPressureControl.ForeColor = darkTextSecondary;
             lblIncrementLabel.ForeColor = darkTextSecondary;
             txtIncrement.BackColor = darkBgWindow;
             txtIncrement.ForeColor = darkTextPrimary;
@@ -287,7 +287,7 @@ namespace PrecisionPressureController.UI.Main
             btnDecrease.FlatAppearance.BorderColor = darkAccentBlue;
 
             panelSystemSettings.BackColor = darkBgSection;
-            lblSystemSettingsTitle.ForeColor = darkTextSecondary;
+            panelSystemSettings.ForeColor = darkTextSecondary;
 
             stripRampSpeed.BackColor = darkAccentBlue;
             stripMaxPressure.BackColor = darkAccentBlue;
@@ -306,7 +306,7 @@ namespace PrecisionPressureController.UI.Main
             lblMaxIncrementValue.ForeColor = darkAccentBlue;
 
             panelStatusInfo.BackColor = Color.FromArgb(28, 40, 56);
-            lblStatusInfoTitle.ForeColor = Color.FromArgb(0, 168, 224);
+            panelStatusInfo.ForeColor = Color.FromArgb(0, 168, 224);
             lblStatusInfoText.BackColor = darkBgSection;
             lblStatusInfoText.ForeColor = darkTextSecondary;
 

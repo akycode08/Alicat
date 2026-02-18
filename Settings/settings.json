@@ -22,9 +22,5 @@
     "ReadTimeout": 700,
     "WriteTimeout": 700
   },
-  "AutoConnect": {
-    "AutoConnectOnStartup": false
-  },
-  "RecentSessions": [],
-  "LastSaved": "2026-02-15T16:14:03.9117681-06:00"
+  "LastSaved": "2026-02-18T11:56:01.0879769-06:00"
 }
